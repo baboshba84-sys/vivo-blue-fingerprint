@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Fingerprint</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ height:100vh;
+ background:radial-gradient(circle at center,#102b65,#020714 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.screen{text-align:center;width:100%}
+#clock{font-size:65px;font-weight:300}
+#date{font-size:18px;color:#b9d9ff}
+.sensor{
+ margin:110px auto 20px;
+ width:150px;height:150px;
+ border:2px solid #168cff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ box-shadow:0 0 25px #008cff, inset 0 0 25px #008cff;
+ animation:pulse 2s infinite;
+ cursor:pointer;
+}
+.finger{font-size:85px;color:#39c5ff;
+ text-shadow:0 0 15px #00aaff,0 0 35px #008cff}
+@keyframes pulse{
+ 50%{transform:scale(1.08);box-shadow:0 0 45px #008cff}
+}
+#message{font-size:17px;color:#a9d9ff}
+#unlock{display:none;color:#52dfff;font-size:24px;margin-top:25px}
+button{
+ margin-top:35px;padding:13px 25px;
+ border-radius:30px;border:1px solid #299dff;
+ background:#092b60;color:white;font-size:16px;
+}
+</style>
+</head>
+<body>
+<div class="screen">
+ <div id="clock">09:30</div>
+ <div id="date"></div>
+ <div class="sensor" onclick="scan()">
+  <div class="finger">◎</div>
+ </div>
+ <div id="message">Touch to scan</div>
+ <div id="unlock">Welcome! 💙</div>
+ <button onclick="scan()">Face unlock effect</button>
+</div>
+<script>
+function update(){
+ const d=new Date();
+ document.getElementById("clock").textContent=
+ d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ document.getElementById("date").textContent=
+ d.toDateString();
+}
+update();
+setInterval(update,1000);
+function scan(){
+ const m=document.getElementById("message");
+ const u=document.getElementById("unlock");
+ m.textContent="Scanning...";
+ u.style.display="none";
+ setTimeout(()=>{
+ m.textContent="Animation complete";
+ u.style.display="block";
+ },1800);
+}
+</script>
+</body>
+</html>
